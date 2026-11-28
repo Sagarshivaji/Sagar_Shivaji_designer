@@ -112,6 +112,8 @@
             .nav-links { display: none; }
             .footer-bottom { flex-direction: column; gap: 16px; text-align: center; }
         }
+
+        .solution-image { max-width: 600px; margin-left: auto; margin-right: auto; }
     </style>
 </head>
 <body>
@@ -185,14 +187,49 @@
         </div>
     </div>
 
-    <!-- 1. PROBLEM & RESEARCH -->
+    <!-- Problem -->
+    <section class="section bg-light">
+        <div class="container content-block">
+            <span class="  ">Problem</span>
+            <h2>Getting fit is not the hard part. Staying consistent is.</h2>
+            <p>Most fitness apps turn workouts into isolated, numbers-heavy routines. Users can track sets, calories, and weight, but they lack the one thing that makes fitness habits last: <strong>social accountability and visible encouragement</strong>.</p>
+
+            <p>Over 70% of fitness app users abandon their workout routines within the first 21 days. Generic tracking tools may record activity, but they do not address the real reasons users stop: lack of support, invisible progress, and low motivation. <strong>The core challenge: How might we help people build a sustainable fitness habit through community, not pressure?</strong></p>
+            <div class="cs-img-frame">
+                <img src="images/gymogram/problem.jpg" alt="Gymogram Problem Visualization">
+            </div>
+        </div>
+    </section>
+
+    <!-- Solution -->
+    <section class="section">
+        <div class="container content-block">
+            <span class="  ">Solution</span>
+            <h2>Turn individual workouts into shared momentum</h2>
+            <p>Gymogram brings workout tracking and social motivation into one experience built around small, consistent actions:</p>
+
+            <ul style="list-style-type: none; padding-left: 16px; margin-bottom: 20px;">
+                <li><strong>1. Crew-based accountability</strong> — connect with friends and stay consistent together.</li>
+                <li><strong>2. Simple workout logging</strong> — record sessions quickly so tracking never feels like work.</li>
+                <li><strong>3. Visible progress and streaks</strong> — celebrate milestones and encourage the next workout.</li>
+            </ul>
+
+            <p>The outcome is a fitness experience that feels social, achievable, and motivating instead of lonely or intimidating.</p>
+
+            <div class="cs-img-frame solution-image">
+                <img src="images/gymogram/solution.webp" alt="Gymogram solution showing dashboard and crew workout activity">
+            </div>
+        </div>
+    </section>
+
+    <!-- 1. RESEARCH & DISCOVERY -->
     <section class="section bg-light">
         <div class="container content-block">
             <span class="  ">Phase 1: Research & Discovery</span>
             <h2>The 3-Week Motivation Cliff in Solo Fitness</h2>
-            <p>Over 70% of fitness app users abandon their workout routines within the first 21 days. Traditional fitness trackers focus purely on cold numerical tracking—counting reps, calculating caloric burn, and charting heart rates—while failing to address the fundamental psychological engine of long-term exercise: <strong>human accountability and social connection</strong>.</p>
-            
-            <p>Interviews with gym-goers revealed that individuals who exercise alongside friends or accountability partners are <strong>3.5x more likely to sustain consistent gym habits</strong> over six months. We mapped out user motivations and friction points using collaborative affinity mapping:</p>
+            <p>Interviews with gym-goers revealed that people who exercise alongside friends or accountability partners are <strong>3.5x more likely to sustain consistent gym habits</strong> over six months.</p>
+
+            <p>We mapped motivations and friction points using interviews and collaborative affinity mapping:</p>
 
             <div class="cs-img-frame">
                 <img src="images/gymogram/stickynotes.png" alt="Affinity mapping and user interview synthesis">
@@ -202,14 +239,14 @@
                 <div class="persona-card">
                     <h4>The Solo Lifter</h4>
                     <span class="role">Persona A · Gym Enthusiast</span>
-                    <p><strong>Goal:</strong> Wants to track progressive overload cleanly without wasting 5 minutes per workout fiddling with complex forms.<br><br>
-                    <strong>Frustration:</strong> Existing apps are isolated silos with zero social reinforcement when hitting a personal record.</p>
+                    <p><strong>Goal:</strong> Wants to track progressive overload cleanly without wasting time on complicated workout forms.<br><br>
+                    <strong>Frustration:</strong> Existing apps feel isolated and provide little reinforcement when hitting a personal record.</p>
                 </div>
                 <div class="persona-card">
                     <h4>The Hesitant Starter</h4>
                     <span class="role">Persona B · Habit Seeker</span>
-                    <p><strong>Goal:</strong> Needs accountability buddies to stay motivated and avoid skipping gym sessions after long workdays.<br><br>
-                    <strong>Frustration:</strong> Workout tracking feels like homework; intimidations from generic fitness influencer feeds.</p>
+                    <p><strong>Goal:</strong> Needs accountability buddies to stay motivated and avoid skipping gym sessions after work.<br><br>
+                    <strong>Frustration:</strong> Workout tracking feels like homework, while generic fitness feeds feel intimidating.</p>
                 </div>
             </div>
         </div>
