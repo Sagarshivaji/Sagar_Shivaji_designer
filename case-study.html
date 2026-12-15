@@ -9,6 +9,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Outfit:wght@400;500;600;700;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
 
     <style>
         /* --- SHARED VARIABLES --- */
@@ -112,12 +113,8 @@
 
         /* --- HERO IMAGE BANNER --- */
         .hero-banner-image {
-            width: 100%;
-            border-radius: var(--radius-card);
-            overflow: hidden;
-            border: 1px solid var(--border-color);
-            box-shadow: 0 16px 40px rgba(0,0,0,0.06);
-            margin-bottom: 60px;
+            max-width: 980px;
+            margin: 40px auto 60px;
         }
         .hero-banner-image img { width: 100%; height: auto; display: block; }
 
@@ -176,6 +173,16 @@
         .other-card-body h4 { font-size: 1.2rem; margin-bottom: 8px; }
         .other-card-body p { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 16px; flex: 1; }
 
+        /* --- EXECUTIVE SUMMARY CARD --- */
+        .cs-overview-card { max-width: 1140px; margin: 48px auto 80px; border: none; border-radius: 0; background: transparent; box-shadow: none; }
+        .cs-csr-grid { display: grid; grid-template-columns: repeat(3, 1fr); }
+        .cs-csr-col { padding: 34px 32px 38px; }
+        .cs-csr-col + .cs-csr-col { border-left: 1px solid var(--border-color); }
+        .cs-csr-section-title { font-size: 3.2rem; line-height: 1.05; margin-bottom: 22px; color: #123b7a; letter-spacing: -1px; }
+        .cs-csr-subheading { min-height: 68px; font-size: 1.05rem; line-height: 1.45; margin-bottom: 18px; color: var(--text-main); }
+        .cs-csr-body { font-size: 0.95rem; line-height: 1.7; color: var(--text-muted); margin-bottom: 14px; }
+        .cs-csr-highlight-box { margin-top: 20px; padding: 18px; border-radius: 12px; background: #ecfdf5; color: #065f46; font-size: 0.92rem; line-height: 1.6; }
+
         /* --- FOOTER --- */
         .footer { padding: 64px 0 32px; background-color: var(--bg-light); border-top: 1px solid var(--border-color); font-size: 0.9rem; }
         .footer-bottom { display: flex; justify-content: space-between; align-items: center; color: var(--text-muted); }
@@ -190,7 +197,36 @@
             .hero-actions { flex-direction: column; }
             .nav-links { display: none; }
             .footer-bottom { flex-direction: column; gap: 16px; text-align: center; }
+            .case-study-split { display: block; }
+            .case-study-heading { margin-bottom: 28px; }
+            .hero-banner-image { max-width: 100%; }
         }
+
+        @media (max-width: 1024px) {
+            .cs-csr-grid { grid-template-columns: 1fr; }
+            .cs-csr-col + .cs-csr-col { border-left: 0; border-top: 1px solid var(--border-color); }
+            .cs-csr-subheading { min-height: 0; }
+        }
+
+        @media (max-width: 900px) { .related-case-studies .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+        @media (max-width: 600px) { .related-case-studies .grid-3 { grid-template-columns: 1fr; } }
+
+        /* --- NAMMA YATRI SPECIFIC --- */
+        .related-case-studies .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+        .related-case-studies .other-card { height: 100%; }
+        .related-case-studies .other-card-img { height: 210px; }
+
+        /* --- SPLIT LAYOUT --- */
+        .case-study-split {
+            display: grid;
+            grid-template-columns: minmax(220px, 0.34fr) minmax(0, 0.66fr);
+            column-gap: 64px;
+            align-items: start;
+        }
+        .case-study-heading { grid-column: 1; }
+        .case-study-heading h2 { font-size: 2.2rem; margin: 0; }
+        .case-study-heading .section-tag { display: inline-block; margin-bottom: 14px; }
+        .case-study-copy { grid-column: 2; min-width: 0; }
     </style>
 </head>
 <body>
@@ -207,21 +243,19 @@
     <!-- Navigation -->
     <nav class="navbar">
         <div class="nav-container">
-            <a href="index.html" class="logo">Sagar<span>.</span></a>
+            <a href="index.html" class="logo">Sagar</a>
             <div class="nav-links">
                 <a href="index.html">Home</a>
                 <a href="about.html">About</a>
-                <a href="research.html">Research</a>
-                <a href="case-study.html" class="active">Case Study</a>
-                <a href="case-study-gymogram.html">Gymogram</a>
-                <a href="https://drive.google.com/file/d/1GSdCrdNhtTW1OOrWKYBNJSG5JsdlyeKb/view?usp=sharing" target="_blank" class="btn btn-primary" style="padding: 8px 20px;">Resume</a>
+                <a href="mailto:sagarshivaji89@gmail.com" class="btn btn-outline" style="padding: 8px 20px;">Contact</a>
+                <a href="https://drive.google.com/file/d/1GSdCrdNhtTW1OOrWKYBNJSG5JsdlyeKb/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="padding: 8px 20px;">Resume</a>
             </div>
         </div>
     </nav>
 
     <!-- Back to work -->
     <div class="container" style="padding-top: 32px;">
-        <a href="index.html" aria-label="Back to work" style="display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border: 1px solid var(--border-color); border-radius: 9999px; background: #fff; color: var(--text-main); font-family: var(--font-heading); font-weight: 600; font-size: 0.9rem; transition: all 0.2s ease;">&#8592; Back to work</a>
+        <a href="index.html" aria-label="Back to work" class="back-to-work"><span class="material-symbols-outlined" aria-hidden="true">arrow_back</span><span>Back to work</span></a>
     </div>
 
     <!-- Hero Section -->
@@ -229,46 +263,83 @@
         <span class="badge-pill">Civic Tech · Product Design · 2026</span>
         <h1>Frictionless Civic Complaint</h1>
         <p>A simpler, safer, and more transparent way to report civic issues — removing administrative complexity from the citizen and moving it into the system.</p>
-
-        <!-- Actions -->
-        <div class="hero-actions">
-            <a href="#screens" class="btn btn-primary" style="background: #10b981; border-color: #10b981;">View Final Screens </a>
-            <a href="#process" class="btn btn-outline">View Design Process </a>
-        </div>
-
-        <!-- Meta Data -->
-        <div class="meta-grid">
-            <div class="meta-item">
-                <h4>Role</h4>
-                <p>Product Designer & UX Researcher</p>
-            </div>
-            <div class="meta-item">
-                <h4>Timeline</h4>
-                <p>4 Weeks (Research to Validation)</p>
-            </div>
-            <div class="meta-item">
-                <h4>Platform</h4>
-                <p>Mobile App (iOS / Android)</p>
-            </div>
-            <div class="meta-item">
-                <h4>Deliverables</h4>
-                <p>UX Research, Storyboards, Wireframes, Hi-Fi UI</p>
-            </div>
-        </div>
     </header>
 
-    <!-- Hero Banner Image -->
-    <div class="container">
-        <div class="hero-banner-image">
-            <img src="work/namma-yatri/images/hero-image.png" alt="Namma Yatri Civic Complaint Hero Interface">
+    <!-- Case Study Layout: Sticky Sidebar + Main Content -->
+    <div class="container cs-case-layout">
+        <aside class="cs-sidebar">
+            <!-- Meta Data -->
+            <div class="meta-grid">
+                <div class="meta-item">
+                    <h4>Role</h4>
+                    <p>Product Designer & UX Researcher</p>
+                </div>
+                <div class="meta-item">
+                    <h4>Timeline</h4>
+                    <p>4 Weeks (Research to Validation)</p>
+                </div>
+                <div class="meta-item">
+                    <h4>Platform</h4>
+                    <p>Mobile App (iOS / Android)</p>
+                </div>
+                <div class="meta-item">
+                    <h4>Deliverables</h4>
+                    <p>UX Research, Storyboards, Wireframes, Hi-Fi UI</p>
+                </div>
+            </div>
+            <!-- Actions -->
+            <div class="cs-sidebar-actions">
+                <div class="hero-actions">
+                    <a href="#screens" class="btn btn-primary" style="background: #10b981; border-color: #10b981;">View Final Screens </a>
+                    <a href="#process" class="btn btn-outline">View Design Process </a>
+                </div>
+            </div>
+        </aside>
+
+        <div class="cs-main-col">
+            <div class="hero-banner-image">
+                <img src="work/namma-yatri/images/hero-image.png" alt="Namma Yatri Civic Complaint Hero Interface">
+            </div>
+
+            <div class="cs-overview-card">
+                <div class="cs-csr-grid">
+                    <article class="cs-csr-col">
+                        <h2 class="cs-csr-section-title">Challenge</h2>
+                        <h3 class="cs-csr-subheading">Citizens noticed civic hazards daily, yet less than 3% reported them.</h3>
+                        <p class="cs-csr-body">Traditional municipal portals demanded manual ward identification, multi-page forms, and offered little feedback or status tracking, discouraging commuters and driver partners.</p>
+                    </article>
+                    <article class="cs-csr-col">
+                        <h2 class="cs-csr-section-title">Solution</h2>
+                        <h3 class="cs-csr-subheading">Designed a 3-step geotagged reporting flow inside an everyday mobility app.</h3>
+                        <p class="cs-csr-body">By using native GPS for automated ward routing, quick photo or voice capture, and bilingual Kannada/English options, citizens can submit civic complaints in 30 seconds.</p>
+                    </article>
+                    <article class="cs-csr-col">
+                        <h2 class="cs-csr-section-title">Results</h2>
+                        <h3 class="cs-csr-subheading">Higher completion rates and dramatically faster complaint submission.</h3>
+                        <p class="cs-csr-body">Usability testing across 14 participants achieved a <strong>94%</strong> report completion rate, <strong>34s</strong> average submission time (down from 4.5 minutes), and a <strong>4.9/5</strong> ease-of-use rating.</p>
+                        <div class="cs-csr-highlight-box"><strong>Outcome:</strong> Removing bureaucratic inputs turned civic reporting into an effortless 1-tap micro-action.</div>
+                    </article>
+                </div>
+            </div>
+
+            <div class="cs-bottom-cta">
+                <a href="https://www.behance.net/sagarshivaji" target="_blank" rel="noopener noreferrer" class="btn-behance-cta">
+                    <svg class="behance-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 7h-7V5h7v2zm1.726 10c-.442 1.297-2.029 3-5.101 3-3.074 0-5.564-1.729-5.564-5.675 0-3.91 2.325-5.92 5.466-5.92 3.082 0 4.964 1.782 5.375 4.426.078.506.109 1.188.095 2.14H15.97c.13 3.211 3.483 3.312 4.588 2.029h3.168zm-7.686-4h4.965c-.105-1.547-1.136-2.219-2.477-2.219-1.466 0-2.277.768-2.488 2.219zm-9.574 6.988H0V5.021h6.953c5.476.081 5.58 5.444 2.72 6.906 3.461 1.26 3.577 8.061-3.207 8.061zM3 11h3.584c2.508 0 2.906-3-.312-3H3v3zm3.391 3H3v3.016h3.341c3.055 0 2.868-3.016.05-3.016z"/></svg>
+                    <span>Read full case study</span>
+                </a>
+            </div>
         </div>
     </div>
 
+    <template id="detailed-namma-yatri-case-study">
     <!-- 1. PROBLEM & RESEARCH -->
     <section class="section bg-light">
-        <div class="container content-block">
-            <span class="  ">Phase 1: Research & Discovery</span>
-            <h2>The Challenge: Civic Reporting is Broken</h2>
+        <div class="container content-block case-study-split">
+            <div class="case-study-heading">
+                <span class="section-tag">Phase 1: Research & Discovery</span>
+                <h2>The Challenge: Civic Reporting is Broken</h2>
+            </div>
+            <div class="case-study-copy">
             <p>Every day, millions of urban commuters encounter broken roads, hazardous potholes, overflowing garbage dumps, and dysfunctional streetlights. Yet, <strong>less than 3% ever report them</strong>.</p>
             
             <p>Traditional municipal complaint systems (like municipal helplines or complex government portals) fail because they demand extensive manual paperwork: identifying municipal wards, finding official department IDs, filling multi-page forms, and receiving zero accountability or status updates.</p>
@@ -295,14 +366,18 @@
             <div class="cs-img-frame">
                 <img src="work/namma-yatri/images/storyboard.png" alt="Namma Yatri User Journey Storyboard">
             </div>
+            </div>
         </div>
     </section>
 
     <!-- 2. INFORMATION ARCHITECTURE & USER FLOW -->
     <section class="section">
-        <div class="container content-block">
-            <span class="  ">Phase 2: Define & Architecture</span>
-            <h2>Zero-Friction 30-Second Reporting Flow</h2>
+        <div class="container content-block case-study-split">
+            <div class="case-study-heading">
+                <span class="section-tag">Phase 2: Define & Architecture</span>
+                <h2>Zero-Friction 30-Second Reporting Flow</h2>
+            </div>
+            <div class="case-study-copy">
             <p>Instead of requiring citizens to be municipal experts, we restructured the complaint process into a 3-step conversational flow that leverages the phone's native GPS and camera hardware:</p>
             
             <div class="cs-img-frame">
@@ -317,14 +392,18 @@
                 <h4 style="color: #047857; margin-bottom: 8px;">Automated Geotagging & Ward Routing</h4>
                 <p style="color: #065f46; margin-bottom: 0; font-size: 0.95rem;">By auto-detecting the user's live GPS coordinates and background reverse-geocoding the municipal ward, we eliminated 4 manual input fields, shrinking completion time from 4 minutes down to 30 seconds.</p>
             </div>
+            </div>
         </div>
     </section>
 
     <!-- 3. WIREFRAMING & ITERATION -->
     <section class="section bg-light">
-        <div class="container content-block">
-            <span class="  ">Phase 3: Wireframes & Iteration</span>
-            <h2>Low to Mid-Fidelity Wireframes</h2>
+        <div class="container content-block case-study-split">
+            <div class="case-study-heading">
+                <span class="section-tag">Phase 3: Wireframes & Iteration</span>
+                <h2>Low to Mid-Fidelity Wireframes</h2>
+            </div>
+            <div class="case-study-copy">
             <p>We iterated across multiple layouts to test category recognition, photo capture ergonomics, and ticket confirmation states.</p>
 
             <h3>Issue Discovery & Location Tagging</h3>
@@ -341,14 +420,18 @@
             <div class="cs-img-frame">
                 <img src="work/namma-yatri/images/wireframe 7-9.png" alt="Wireframes 7-9: Confirmation and tracking status">
             </div>
+            </div>
         </div>
     </section>
 
     <!-- 4. FINAL HIGH-FIDELITY SCREENS -->
     <section class="section" id="screens">
-        <div class="container content-block">
-            <span class="  ">Phase 4: High-Fidelity UI</span>
-            <h2>Final High-Fidelity Experience</h2>
+        <div class="container content-block case-study-split">
+            <div class="case-study-heading">
+                <span class="section-tag">Phase 4: High-Fidelity UI</span>
+                <h2>Final High-Fidelity Experience</h2>
+            </div>
+            <div class="case-study-copy">
             <p>The final UI utilizes high-contrast emerald green branding, thumb-zone accessible action sheets, clear status iconography, and localized Kannada/English bilingual options.</p>
 
             <div class="cs-img-frame">
@@ -380,9 +463,12 @@
 
     <!-- 5. VALIDATION & METRICS -->
     <section class="section bg-light">
-        <div class="container content-block">
-            <span class="  ">Phase 5: Results & Impact</span>
-            <h2>Usability Testing Results</h2>
+        <div class="container content-block case-study-split">
+            <div class="case-study-heading">
+                <span class="section-tag">Phase 5: Results & Impact</span>
+                <h2>Usability Testing Results</h2>
+            </div>
+            <div class="case-study-copy">
             <p>Tested with 14 commuters and driver partners in Bengaluru across diverse age groups and technical backgrounds.</p>
 
             <div class="metrics-grid">
@@ -404,11 +490,13 @@
                 <h4 style="font-size: 1.2rem; margin-bottom: 8px;">Key Takeaway</h4>
                 <p style="color: var(--text-muted); margin-bottom: 0;">Civic participation skyrockets when the burden of bureaucracy is lifted. By framing civic duty as a 1-tap micro-action within an everyday ride app, citizens become active custodians of their own city infrastructure.</p>
             </div>
+            </div>
         </div>
     </section>
+    </template>
 
     <!-- MORE CASE STUDIES -->
-    <section class="section">
+    <section class="section bg-light related-case-studies">
         <div class="container">
             <h2 class="section-title">Explore Other Case Studies</h2>
             <p class="section-subtitle">More product design and full-stack development case studies.</p>
@@ -461,6 +549,8 @@
         </div>
     </footer>
 
+<script src="case-study-carousel.js"></script>
 <script src="mobile-nav.js"></script>
+<script src="case-study-lightbox.js"></script>
 </body>
 </html>

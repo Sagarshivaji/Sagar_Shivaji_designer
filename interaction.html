@@ -181,8 +181,8 @@
         /* --- CARDS GENERAL --- */
         .section-title { font-size: 2.5rem; text-align: center; margin-bottom: 14px; letter-spacing: -0.5px; }
         .section-subtitle { text-align: center; color: var(--text-muted); font-size: 1.1rem; margin-bottom: 56px; }
-        .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(460px, 1fr)); gap: 36px; }
-        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 32px; }
+        .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(460px, 100%), 1fr)); gap: 36px; }
+        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 32px; }
 
         .card { 
             border: 1px solid var(--border-color); border-radius: var(--radius-card); 
@@ -279,7 +279,7 @@
     <!-- Navigation -->
     <nav class="navbar">
         <div class="nav-container">
-            <a href="index.html" class="logo">Sagar<span>.</span></a>
+            <a href="index.html" class="logo">Sagar</a>
             <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-nav">
                 <span></span>
                 <span></span>
@@ -288,9 +288,8 @@
             <div class="nav-links" id="mobile-nav">
                 <a href="index.html">Home</a>
                 <a href="about.html">About</a>
-                <a href="research.html">Research</a>
-                
-                <a href="https://drive.google.com/file/d/1GSdCrdNhtTW1OOrWKYBNJSG5JsdlyeKb/view?usp=sharing" target="_blank" class="btn btn-primary" style="padding: 8px 20px;">Resume</a>
+                <a href="mailto:sagarshivaji89@gmail.com" class="btn btn-outline" style="padding: 8px 20px;">Contact</a>
+                <a href="https://drive.google.com/file/d/1GSdCrdNhtTW1OOrWKYBNJSG5JsdlyeKb/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="padding: 8px 20px;">Resume</a>
             </div>
         </div>
     </nav>

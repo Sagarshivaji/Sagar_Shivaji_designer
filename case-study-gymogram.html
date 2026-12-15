@@ -9,6 +9,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Outfit:wght@400;500;600;700;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
 
     <style>
         :root {
@@ -114,6 +115,29 @@
         }
 
         .solution-image { max-width: 600px; margin-left: auto; margin-right: auto; }
+
+        /* Executive Summary Card Styles */
+        .cs-overview-card { max-width: 1140px; margin: 48px auto 80px; border: none; border-radius: 0; background: transparent; box-shadow: none; }
+        .cs-csr-grid { display: grid; grid-template-columns: repeat(3, 1fr); }
+        .cs-csr-col { padding: 34px 32px 38px; }
+        .cs-csr-col + .cs-csr-col { border-left: 1px solid var(--border-color); }
+        .cs-csr-section-title { font-size: 3.2rem; line-height: 1.05; margin-bottom: 22px; color: #123b7a; letter-spacing: -1px; }
+        .cs-csr-subheading { min-height: 68px; font-size: 1.05rem; line-height: 1.45; margin-bottom: 18px; color: var(--text-main); }
+        .cs-csr-body { font-size: 0.95rem; line-height: 1.7; color: var(--text-muted); margin-bottom: 14px; }
+        .cs-csr-highlight-box { margin-top: 20px; padding: 18px; border-radius: 12px; background: #ecfdf5; color: #065f46; font-size: 0.92rem; line-height: 1.6; }
+        @media (max-width: 768px) { .cs-csr-grid { grid-template-columns: 1fr; } .cs-csr-col + .cs-csr-col { border-left: 0; border-top: 1px solid var(--border-color); } .cs-csr-subheading { min-height: 0; } }
+
+        /* Related Case Studies */
+        .related-case-studies { padding: 72px 0; }
+        .related-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+        .related-grid .other-card { height: 100%; }
+        .related-grid .other-card-img { height: 210px; }
+        .related-grid .other-card-img img { object-fit: cover; }
+        .related-grid .other-card-body { padding: 22px; }
+        .related-grid .other-card-body h4 { min-height: 48px; }
+        .related-grid .other-card-body p { min-height: 68px; }
+        @media (max-width: 900px) { .related-case-studies .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+        @media (max-width: 600px) { .related-case-studies .grid-3 { grid-template-columns: 1fr; } }
     </style>
 </head>
 <body>
@@ -134,16 +158,15 @@
             <div class="nav-links">
                 <a href="index.html">Home</a>
                 <a href="about.html">About</a>
-                <a href="research.html">Research</a>
-                
-                <a href="https://drive.google.com/file/d/1GSdCrdNhtTW1OOrWKYBNJSG5JsdlyeKb/view?usp=sharing" target="_blank" class="btn btn-primary" style="padding: 8px 20px;">Resume</a>
+                <a href="mailto:sagarshivaji89@gmail.com" class="btn btn-outline" style="padding: 8px 20px;">Contact</a>
+                <a href="https://drive.google.com/file/d/1GSdCrdNhtTW1OOrWKYBNJSG5JsdlyeKb/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="padding: 8px 20px;">Resume</a>
             </div>
         </div>
     </nav>
 
     <!-- Back to work -->
     <div class="container" style="padding-top: 32px;">
-        <a href="index.html" aria-label="Back to work" style="display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border: 1px solid var(--border-color); border-radius: 9999px; background: #fff; color: var(--text-main); font-family: var(--font-heading); font-weight: 600; font-size: 0.9rem; transition: all 0.2s ease;">&#8592; Back to work</a>
+        <a href="index.html" aria-label="Back to work" class="back-to-work"><span class="material-symbols-outlined" aria-hidden="true">arrow_back</span><span>Back to work</span></a>
     </div>
 
     <!-- Hero Section -->
@@ -151,77 +174,77 @@
         <span class="badge-pill">Fitness & Social · Gamification · 2026</span>
         <h1>Social Fitness Platform</h1>
         <p>A fitness experience that combines personalized workouts, community accountability, and gamified streak mechanics to keep users consistent over the long term.</p>
-
-        <div class="hero-actions">
-            <a href="#screens" class="btn btn-primary">View Final Screens </a>
-            <a href="https://github.com/Sagarshivaji" target="_blank" class="btn btn-outline">GitHub & Figma Specs ↗</a>
-        </div>
-
-        <div class="meta-grid">
-            <div class="meta-item">
-                <h4>Role</h4>
-                <p>Product Designer & UX Researcher</p>
-            </div>
-            <div class="meta-item">
-                <h4>Duration</h4>
-                <p>4 Weeks (Research to Validation)</p>
-            </div>
-            <div class="meta-item">
-                <h4>Platform</h4>
-                <p>iOS Mobile App</p>
-            </div>
-            <div class="meta-item">
-                <h4>Core Impact</h4>
-                <p>
-                    <span style="color: var(--primary-orange); font-weight: 700;">+42%</span> 30-Day Retention<br>
-                    <span style="color: #16a34a; font-weight: 700;">3.4x</span> Weekly Check-Ins
-                </p>
-            </div>
-        </div>
     </header>
 
-    <!-- Hero Banner Image -->
-    <div class="container">
-        <div class="hero-banner-image">
-            <img src="images/gymogram/new hero.png" alt="Gymogram Final UI Showcase">
+    <!-- Case Study Layout: Sticky Sidebar + Main Content -->
+    <div class="container cs-case-layout">
+        <aside class="cs-sidebar">
+            <div class="meta-grid">
+                <div class="meta-item">
+                    <h4>Role</h4>
+                    <p>Product Designer & UX Researcher</p>
+                </div>
+                <div class="meta-item">
+                    <h4>Duration</h4>
+                    <p>4 Weeks (Research to Validation)</p>
+                </div>
+                <div class="meta-item">
+                    <h4>Platform</h4>
+                    <p>iOS Mobile App</p>
+                </div>
+                <div class="meta-item">
+                    <h4>Core Impact</h4>
+                    <p>
+                        <span style="color: var(--primary-orange); font-weight: 700;">+42%</span> 30-Day Retention<br>
+                        <span style="color: #16a34a; font-weight: 700;">3.4x</span> Weekly Check-Ins
+                    </p>
+                </div>
+            </div>
+            <div class="cs-sidebar-actions">
+                <div class="hero-actions">
+                    <a href="#screens" class="btn btn-primary">View Final Screens </a>
+                    <a href="https://github.com/Sagarshivaji" target="_blank" class="btn btn-outline">GitHub & Figma Specs ↗</a>
+                </div>
+            </div>
+        </aside>
+
+        <div class="cs-main-col">
+            <div class="hero-banner-image">
+                <img src="images/gymogram/thumbnail.png" alt="Gymogram Final UI Showcase">
+            </div>
+
+            <!-- Executive Summary -->
+            <div class="cs-overview-card">
+                <div class="cs-csr-grid">
+                    <article class="cs-csr-col">
+                        <h2 class="cs-csr-section-title">Challenge</h2>
+                        <h3 class="cs-csr-subheading">Users could track workouts but struggled to stay consistent.</h3>
+                        <p class="cs-csr-body">Most fitness apps relied on isolated, numbers-heavy routines. Without support or visible progress, users lost motivation and over 70% abandoned routines within 21 days.</p>
+                    </article>
+                    <article class="cs-csr-col">
+                        <h2 class="cs-csr-section-title">Solution</h2>
+                        <h3 class="cs-csr-subheading">Designed a social fitness experience built around accountability.</h3>
+                        <p class="cs-csr-body">Gymogram combines workout planning, crew-based accountability, streaks, challenges, leaderboards, and lightweight social encouragement.</p>
+                    </article>
+                    <article class="cs-csr-col">
+                        <h2 class="cs-csr-section-title">Results</h2>
+                        <h3 class="cs-csr-subheading">Social motivation increased retention and workout activity.</h3>
+                        <p class="cs-csr-body"><strong>+42%</strong> projected 30-day retention and <strong>3.4x</strong> more weekly workout check-ins in pilot testing.</p>
+                        <div class="cs-csr-highlight-box"><strong>Key finding:</strong> Knowing a workout crew tracked progress helped users avoid skipping workouts.</div>
+                    </article>
+                </div>
+            </div>
+
+            <div class="cs-bottom-cta">
+                <a href="https://www.behance.net/sagarshivaji" target="_blank" rel="noopener noreferrer" class="btn-behance-cta">
+                    <svg class="behance-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 7h-7V5h7v2zm1.726 10c-.442 1.297-2.029 3-5.101 3-3.074 0-5.564-1.729-5.564-5.675 0-3.91 2.325-5.92 5.466-5.92 3.082 0 4.964 1.782 5.375 4.426.078.506.109 1.188.095 2.14H15.97c.13 3.211 3.483 3.312 4.588 2.029h3.168zm-7.686-4h4.965c-.105-1.547-1.136-2.219-2.477-2.219-1.466 0-2.277.768-2.488 2.219zm-9.574 6.988H0V5.021h6.953c5.476.081 5.58 5.444 2.72 6.906 3.461 1.26 3.577 8.061-3.207 8.061zM3 11h3.584c2.508 0 2.906-3-.312-3H3v3zm3.391 3H3v3.016h3.341c3.055 0 2.868-3.016.05-3.016z"/></svg>
+                    <span>Read full case study</span>
+                </a>
+            </div>
         </div>
     </div>
 
-    <!-- Problem -->
-    <section class="section bg-light">
-        <div class="container content-block">
-            <span class="  ">Problem</span>
-            <h2>Getting fit is not the hard part. Staying consistent is.</h2>
-            <p>Most fitness apps turn workouts into isolated, numbers-heavy routines. Users can track sets, calories, and weight, but they lack the one thing that makes fitness habits last: <strong>social accountability and visible encouragement</strong>.</p>
-
-            <p>Over 70% of fitness app users abandon their workout routines within the first 21 days. Generic tracking tools may record activity, but they do not address the real reasons users stop: lack of support, invisible progress, and low motivation. <strong>The core challenge: How might we help people build a sustainable fitness habit through community, not pressure?</strong></p>
-            <div class="cs-img-frame">
-                <img src="images/gymogram/problem.jpg" alt="Gymogram Problem Visualization">
-            </div>
-        </div>
-    </section>
-
-    <!-- Solution -->
-    <section class="section">
-        <div class="container content-block">
-            <span class="  ">Solution</span>
-            <h2>Turn individual workouts into shared momentum</h2>
-            <p>Gymogram brings workout tracking and social motivation into one experience built around small, consistent actions:</p>
-
-            <ul style="list-style-type: none; padding-left: 16px; margin-bottom: 20px;">
-                <li><strong>1. Crew-based accountability</strong> — connect with friends and stay consistent together.</li>
-                <li><strong>2. Simple workout logging</strong> — record sessions quickly so tracking never feels like work.</li>
-                <li><strong>3. Visible progress and streaks</strong> — celebrate milestones and encourage the next workout.</li>
-            </ul>
-
-            <p>The outcome is a fitness experience that feels social, achievable, and motivating instead of lonely or intimidating.</p>
-
-            <div class="cs-img-frame solution-image">
-                <img src="images/gymogram/solution.webp" alt="Gymogram solution showing dashboard and crew workout activity">
-            </div>
-        </div>
-    </section>
-
+    <template id="detailed-gymogram-case-study">
     <!-- 1. RESEARCH & DISCOVERY -->
     <section class="section bg-light">
         <div class="container content-block">
@@ -351,8 +374,10 @@
         </div>
     </section>
 
+    </template>
+
     <!-- MORE CASE STUDIES -->
-    <section class="section bg-light">
+    <section class="section bg-light related-case-studies">
         <div class="container">
             <h2 class="section-title">Explore Other Case Studies</h2>
             <p class="section-subtitle">More UI/UX case studies and design system documentation.</p>
@@ -405,6 +430,7 @@
         </div>
     </footer>
 
+<script src="case-study-carousel.js"></script>
 <script src="mobile-nav.js"></script>
 <script src="case-study-lightbox.js"></script>
 </body>

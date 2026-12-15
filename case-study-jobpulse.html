@@ -9,6 +9,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Outfit:wght@400;500;600;700;800&family=Roboto:wght@400;500;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
 
     <style>
         :root {
@@ -86,6 +87,16 @@
         .metric-card h3 { font-size: 3rem; color: var(--primary-emerald); margin-bottom: 8px; font-weight: 700; }
         .metric-card p { font-size: 1rem; font-weight: 500; color: var(--text-main); line-height: 1.4; }
 
+        /* Executive Summary Card Styles */
+        .cs-overview-card { max-width: 1140px; margin: 48px auto 80px; border: none; border-radius: 0; background: transparent; box-shadow: none; }
+        .cs-csr-grid { display: grid; grid-template-columns: repeat(3, 1fr); }
+        .cs-csr-col { padding: 34px 32px 38px; }
+        .cs-csr-col + .cs-csr-col { border-left: 1px solid var(--border-color); }
+        .cs-csr-section-title { font-size: 3.2rem; line-height: 1.05; margin-bottom: 22px; color: #123b7a; letter-spacing: -1px; }
+        .cs-csr-subheading { min-height: 68px; font-size: 1.05rem; line-height: 1.45; margin-bottom: 18px; color: var(--text-main); }
+        .cs-csr-body { font-size: 0.95rem; line-height: 1.7; color: var(--text-muted); margin-bottom: 14px; }
+        .cs-csr-highlight-box { margin-top: 20px; padding: 18px; border-radius: 12px; background: #ecfdf5; color: #065f46; font-size: 0.92rem; line-height: 1.6; }
+
         .other-card { background: white; border: 1px solid var(--border-color); border-radius: 16px; overflow: hidden; transition: transform 0.2s, box-shadow 0.2s; display: flex; flex-direction: column; }
         .other-card:hover { transform: translateY(-4px); box-shadow: 0 12px 24px rgba(0,0,0,0.06); }
         .other-card-img { height: 180px; overflow: hidden; background: #f1f5f9; }
@@ -100,12 +111,31 @@
         .footer-legal { display: flex; gap: 24px; }
         .footer-legal a:hover { color: var(--primary-blue); }
         
+        .related-case-studies { padding: 72px 0; }
+        .related-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+        .related-grid .other-card { height: 100%; }
+        .related-grid .other-card-img { height: 210px; }
+        .related-grid .other-card-img img { object-fit: cover; }
+        .related-grid .other-card-body { padding: 22px; }
+        .related-grid .other-card-body h4 { min-height: 48px; }
+        .related-grid .other-card-body p { min-height: 68px; }
+        @media (max-width: 900px) { .related-case-studies .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+        @media (max-width: 600px) { .related-case-studies .grid-3 { grid-template-columns: 1fr; } }
+        @media (max-width: 900px) { .related-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+        @media (max-width: 600px) { .related-case-studies { padding: 48px 0; } .related-grid { grid-template-columns: 1fr; } .related-grid .other-card { min-height: 0; } .related-grid .other-card-img { height: 220px; } .related-grid .other-card-body h4, .related-grid .other-card-body p { min-height: 0; } }
+
         @media (max-width: 768px) {
             .cs-hero h1 { font-size: 2.4rem; }
             .meta-grid { grid-template-columns: 1fr 1fr; }
             .metrics-grid { grid-template-columns: 1fr; }
             .nav-links { display: none; }
             .footer-bottom { flex-direction: column; gap: 16px; text-align: center; }
+        }
+
+        @media (max-width: 600px) {
+            .cs-csr-grid { grid-template-columns: 1fr; }
+            .cs-csr-col + .cs-csr-col { border-left: 0; border-top: 1px solid var(--border-color); }
+            .cs-csr-subheading { min-height: 0; }
         }
     </style>
 </head>
@@ -127,16 +157,15 @@
             <div class="nav-links">
                 <a href="index.html">Home</a>
                 <a href="about.html">About</a>
-                <a href="research.html">Research</a>
-            
-                <a href="https://drive.google.com/file/d/1GSdCrdNhtTW1OOrWKYBNJSG5JsdlyeKb/view?usp=sharing" target="_blank" class="btn btn-primary" style="padding: 8px 20px;">Resume</a>
+                <a href="mailto:sagarshivaji89@gmail.com" class="btn btn-outline" style="padding: 8px 20px;">Contact</a>
+                <a href="https://drive.google.com/file/d/1GSdCrdNhtTW1OOrWKYBNJSG5JsdlyeKb/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="padding: 8px 20px;">Resume</a>
             </div>
         </div>
     </nav>
 
     <!-- Back to work -->
     <div class="container" style="padding-top: 32px;">
-        <a href="index.html" aria-label="Back to work" style="display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border: 1px solid var(--border-color); border-radius: 9999px; background: #fff; color: var(--text-main); font-family: var(--font-heading); font-weight: 600; font-size: 0.9rem; transition: all 0.2s ease;">&#8592; Back to work</a>
+        <a href="index.html" aria-label="Back to work" class="back-to-work"><span class="material-symbols-outlined" aria-hidden="true">arrow_back</span><span>Back to work</span></a>
     </div>
 
     <!-- Hero Section -->
@@ -144,39 +173,73 @@
         <span class="badge-pill">Full-Stack Development · Realtime RSS Engine · 2026</span>
         <h1>Job Pulse — Alert Dashboard</h1>
         <p>A real-time job aggregation engine scanning 12+ live RSS developer feeds every 15 minutes, with sub-second keyword filtering and instantaneous alert dispatches.</p>
-
-        <div class="hero-actions">
-            <a href="https://job-pulse-toie.onrender.com/" target="_blank" class="btn btn-primary">Open Live Production App ↗</a>
-            <a href="https://github.com/Sagarshivaji" target="_blank" class="btn btn-outline">GitHub Repository ↗</a>
-        </div>
-
-        <div class="meta-grid">
-            <div class="meta-item">
-                <h4>Role</h4>
-                <p>Full-Stack Developer & Designer</p>
-            </div>
-            <div class="meta-item">
-                <h4>Architecture</h4>
-                <p>Node.js, React, SQLite, Render</p>
-            </div>
-            <div class="meta-item">
-                <h4>Polling Interval</h4>
-                <p>Every 15 Minutes (12+ Feeds)</p>
-            </div>
-            <div class="meta-item">
-                <h4>Uptime</h4>
-                <p>100% Cloud Deployment</p>
-            </div>
-        </div>
     </header>
 
-    <!-- Hero Banner Image -->
-    <div class="container">
-        <div class="hero-banner-image">
-            <img src="images/Screenshot 2026-08-10 002041.png" alt="Job Pulse Live Dashboard Interface">
+    <!-- Case Study Layout: Sticky Sidebar + Main Content -->
+    <div class="container cs-case-layout">
+        <aside class="cs-sidebar">
+            <div class="meta-grid">
+                <div class="meta-item">
+                    <h4>Role</h4>
+                    <p>Full-Stack Developer & Designer</p>
+                </div>
+                <div class="meta-item">
+                    <h4>Architecture</h4>
+                    <p>Node.js, React, SQLite, Render</p>
+                </div>
+                <div class="meta-item">
+                    <h4>Polling Interval</h4>
+                    <p>Every 15 Minutes (12+ Feeds)</p>
+                </div>
+                <div class="meta-item">
+                    <h4>Uptime</h4>
+                    <p>100% Cloud Deployment</p>
+                </div>
+            </div>
+            <div class="cs-sidebar-actions">
+                <div class="hero-actions">
+                    <a href="https://job-pulse-toie.onrender.com/" target="_blank" class="btn btn-primary">Open Live Production App ↗</a>
+                    <a href="https://github.com/Sagarshivaji" target="_blank" class="btn btn-outline">GitHub Repository ↗</a>
+                </div>
+            </div>
+        </aside>
+
+        <div class="cs-main-col">
+            <div class="hero-banner-image">
+                <img src="images/Screenshot 2026-08-10 002041.png" alt="Job Pulse Live Dashboard Interface">
+            </div>
+
+            <div class="cs-overview-card">
+                <div class="cs-csr-grid">
+                    <article class="cs-csr-col">
+                        <h2 class="cs-csr-section-title">Challenge</h2>
+                        <h3 class="cs-csr-subheading">High-value engineering roles closed before slow job alerts arrived.</h3>
+                        <p class="cs-csr-body">Job seekers spent 2–3 hours daily checking fragmented career pages and threads, while commercial alert services suffered 4 to 8-hour email dispatch delays.</p>
+                    </article>
+                    <article class="cs-csr-col">
+                        <h2 class="cs-csr-section-title">Solution</h2>
+                        <h3 class="cs-csr-subheading">Built a real-time RSS aggregation engine with sub-second keyword filtering.</h3>
+                        <p class="cs-csr-body">An asynchronous Node.js crawler polls 12+ RSS feeds every 15 minutes, deduplicates payloads into SQLite, and serves an instant React and Tailwind dashboard.</p>
+                    </article>
+                    <article class="cs-csr-col">
+                        <h2 class="cs-csr-section-title">Results</h2>
+                        <h3 class="cs-csr-subheading">Near-instant alerts and sub-50ms search latency in live production.</h3>
+                        <p class="cs-csr-body"><strong>&lt; 30m</strong> alert latency (down from 4+ hours), <strong>45ms</strong> query search latency, and <strong>100%</strong> cloud uptime on Render.</p>
+                        <div class="cs-csr-highlight-box"><strong>Outcome:</strong> Eliminated manual feed checking with a fast, zero-lag alert workflow.</div>
+                    </article>
+                </div>
+            </div>
+
+            <div class="cs-bottom-cta">
+                <a href="https://www.behance.net/sagarshivaji" target="_blank" rel="noopener noreferrer" class="btn-behance-cta">
+                    <svg class="behance-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 7h-7V5h7v2zm1.726 10c-.442 1.297-2.029 3-5.101 3-3.074 0-5.564-1.729-5.564-5.675 0-3.91 2.325-5.92 5.466-5.92 3.082 0 4.964 1.782 5.375 4.426.078.506.109 1.188.095 2.14H15.97c.13 3.211 3.483 3.312 4.588 2.029h3.168zm-7.686-4h4.965c-.105-1.547-1.136-2.219-2.477-2.219-1.466 0-2.277.768-2.488 2.219zm-9.574 6.988H0V5.021h6.953c5.476.081 5.58 5.444 2.72 6.906 3.461 1.26 3.577 8.061-3.207 8.061zM3 11h3.584c2.508 0 2.906-3-.312-3H3v3zm3.391 3H3v3.016h3.341c3.055 0 2.868-3.016.05-3.016z"/></svg>
+                    <span>Read full case study</span>
+                </a>
+            </div>
         </div>
     </div>
 
+    <template id="detailed-jobpulse-case-study">
     <!-- 1. PROBLEM SPACE -->
     <section class="section bg-light">
         <div class="container content-block">
@@ -232,6 +295,44 @@
             </div>
         </div>
     </section>
+    </template>
+
+    <!-- MORE CASE STUDIES -->
+    <section class="section bg-light related-case-studies">
+        <div class="container">
+            <h2 class="section-title">Explore Other Case Studies</h2>
+            <p class="section-subtitle">More product design and development case studies.</p>
+
+            <div class="grid-3">
+                <a href="case-study.html" class="other-card">
+                    <div class="other-card-img"><img src="images/civic.png" alt="Namma Yatri"></div>
+                    <div class="other-card-body">
+                        <h4>Namma Yatri Civic Complaint</h4>
+                        <p>Removing administrative friction from citizen reporting with 1-tap geotagged complaints.</p>
+                        <span class="link-arrow">View Case Study</span>
+                    </div>
+                </a>
+
+                <a href="case-study-gymogram.html" class="other-card">
+                    <div class="other-card-img"><img src="images/gymogram/new hero.png" alt="Gymogram"></div>
+                    <div class="other-card-body">
+                        <h4>Gymogram Social Fitness</h4>
+                        <p>A social fitness app built around streaks and community accountability.</p>
+                        <span class="link-arrow">View Case Study</span>
+                    </div>
+                </a>
+
+                <a href="case-study-benchsales.html" class="other-card">
+                    <div class="other-card-img"><img src="images/benchsales.png" alt="Bench Sales Platform"></div>
+                    <div class="other-card-body">
+                        <h4>AI Bench Sales Platform</h4>
+                        <p>Enterprise SaaS for consultant matching and automated submissions.</p>
+                        <span class="link-arrow">View Case Study</span>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
 
     <!-- Footer -->
     <footer class="footer">
@@ -249,6 +350,7 @@
         </div>
     </footer>
 
+<script src="case-study-carousel.js"></script>
 <script src="mobile-nav.js"></script>
 <script src="case-study-lightbox.js"></script>
 </body>

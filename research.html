@@ -55,7 +55,7 @@
         .research-hero p { font-size: 1.25rem; color: var(--text-muted); max-width: 800px; margin: 0 auto; line-height: 1.6; }
 
         /* Grid */
-        .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(480px, 1fr)); gap: 32px; }
+        .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; }
         .research-card { 
             border: 1px solid var(--border-color); border-radius: var(--radius-card); 
             padding: 36px; background: white; 
@@ -87,9 +87,15 @@
         .footer-legal { display: flex; gap: 24px; }
         .footer-legal a:hover { color: var(--primary-blue); }
         
-        @media (max-width: 768px) {
-            .research-hero h1 { font-size: 2.8rem; }
+        @media (max-width: 860px) {
             .grid-2 { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 768px) {
+            .research-hero { padding: 56px 0 32px; }
+            .research-hero h1 { font-size: 2.3rem; }
+            .research-hero p { font-size: 1.05rem; }
+            .research-card { padding: 24px 20px; }
+            .card-meta { flex-wrap: wrap; gap: 10px; }
             .nav-links { display: none; }
             .footer-bottom { flex-direction: column; gap: 16px; text-align: center; }
         }
@@ -106,12 +112,12 @@
 <body>
     <nav class="navbar">
         <div class="nav-container">
-            <a href="index.html" class="logo">Sagar<span>.</span></a>
+            <a href="index.html" class="logo">Sagar</a>
             <div class="nav-links">
                 <a href="index.html">Home</a>
                 <a href="about.html">About</a>
-                <a href="research.html" class="active">Research</a>
-                <a href="https://drive.google.com/file/d/1GSdCrdNhtTW1OOrWKYBNJSG5JsdlyeKb/view?usp=sharing" target="_blank" class="btn btn-primary" style="padding: 8px 20px;">Resume</a>
+                <a href="mailto:sagarshivaji89@gmail.com" class="btn btn-outline" style="padding: 8px 20px;">Contact</a>
+                <a href="https://drive.google.com/file/d/1GSdCrdNhtTW1OOrWKYBNJSG5JsdlyeKb/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="padding: 8px 20px;">Resume</a>
             </div>
         </div>
     </nav>

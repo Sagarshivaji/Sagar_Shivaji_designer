@@ -9,6 +9,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Outfit:wght@400;500;600;700;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
 
     <style>
         :root {
@@ -72,7 +73,7 @@
         .content-block h3 { font-size: 1.4rem; margin: 36px 0 14px 0; color: var(--text-main); }
         .content-block p { font-size: 1.08rem; color: var(--text-muted); margin-bottom: 24px; line-height: 1.8; }
         
-        .   { display: inline-block; background-color: var(--primary-purple); color: white; padding: 5px 14px; border-radius: var(--radius-btn); font-size: 0.8rem; font-family: var(--font-heading); font-weight: 600; margin-bottom: 16px; text-transform: uppercase; letter-spacing: 1px; }
+        .   { display: inline-block
 
         .cs-img-frame { width: 100%; border-radius: 16px; overflow: hidden; border: 1px solid var(--border-color); box-shadow: 0 8px 24px rgba(0,0,0,0.04); margin: 28px 0 36px; background: white; }
         .cs-img-frame img { width: 100%; height: auto; display: block; }
@@ -81,31 +82,46 @@
         .nda-card h4 { color: #86198f; margin-bottom: 4px; }
         .nda-card p { color: #701a75; font-size: 0.95rem; margin-bottom: 0; }
 
-        .metrics-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 40px; text-align: center; }
-        .metric-card { background: white; border: 1px solid var(--border-color); border-radius: 16px; padding: 32px; box-shadow: 0 4px 12px rgba(0,0,0,0.03); }
-        .metric-card h3 { font-size: 3rem; color: var(--primary-purple); margin-bottom: 8px; font-weight: 700; }
-        .metric-card p { font-size: 1rem; font-weight: 500; color: var(--text-main); line-height: 1.4; }
+        .cs-overview-card { max-width: 1140px; margin: 48px auto 80px; padding: 0; border: none; border-radius: 0; background: transparent; box-shadow: none; }
+        .cs-overview-top-bar { min-height: 68px; padding: 14px 0; border-bottom: 1px solid var(--border-color); display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+        .cs-overview-links { display: flex; gap: 10px; flex-wrap: wrap; }
+        .btn-cs-link, .btn-full-story { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px; padding: 9px 16px; border-radius: var(--radius-btn); border: 1px solid var(--border-color); font-family: var(--font-heading); font-size: 0.88rem; font-weight: 600; background: white; }
+        .btn-cs-link:hover, .btn-full-story:hover { background: #f1f3f4; }
+        .btn-full-story { background: var(--primary-purple); color: white; border-color: var(--primary-purple); }
+        .btn-full-story:hover { background: #6d28d9; }
+        .cs-csr-grid { display: grid; grid-template-columns: repeat(3, 1fr); }
+        .cs-csr-col { padding: 34px 32px 38px; }
+        .cs-csr-col + .cs-csr-col { border-left: 1px solid var(--border-color); }
+        .cs-csr-section-title { font-size: 3.2rem; line-height: 1.05; margin-bottom: 22px; color: #123b7a; letter-spacing: -1px; }
+        .cs-csr-subheading { min-height: 68px; font-size: 1.05rem; line-height: 1.45; margin-bottom: 18px; color: var(--text-main); }
+        .cs-csr-body { font-size: 0.95rem; line-height: 1.7; color: var(--text-muted); margin-bottom: 14px; }
+        .cs-csr-highlight-box { margin-top: 20px; padding: 18px; border-radius: 12px; background: #f5f3ff; color: #4c1d95; font-size: 0.92rem; line-height: 1.6; }
 
-        .other-card { background: white; border: 1px solid var(--border-color); border-radius: 16px; overflow: hidden; transition: transform 0.2s, box-shadow 0.2s; display: flex; flex-direction: column; }
-        .other-card:hover { transform: translateY(-4px); box-shadow: 0 12px 24px rgba(0,0,0,0.06); }
-        .other-card-img { height: 180px; overflow: hidden; background: #f1f5f9; }
-        .other-card-img img { width: 100%; height: 100%; object-fit: cover; }
-        .other-card-body { padding: 20px; flex: 1; display: flex; flex-direction: column; }
-        .other-card-body h4 { font-size: 1.2rem; margin-bottom: 8px; }
-        .other-card-body p { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 16px; flex: 1; }
-        .link-arrow { color: var(--primary-blue); font-weight: 500; font-size: 1rem; display: inline-flex; align-items: center; gap: 6px; }
+        .hero-banner-link { position: relative; display: block; }
+        .hero-behance-badge { position: absolute; right: 20px; bottom: 20px; display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 9999px; background: rgba(32,33,36,0.92); color: white; font-family: var(--font-heading); font-size: 0.86rem; font-weight: 600; box-shadow: 0 8px 24px rgba(0,0,0,0.18); }
 
-        .footer { padding: 64px 0 32px; background-color: var(--bg-light); border-top: 1px solid var(--border-color); font-size: 0.9rem; }
-        .footer-bottom { display: flex; justify-content: space-between; align-items: center; color: var(--text-muted); }
-        .footer-legal { display: flex; gap: 24px; }
-        .footer-legal a:hover { color: var(--primary-blue); }
-        
+        .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+        .section-title { font-size: 2rem; margin-bottom: 8px; }
+        .section-subtitle { color: var(--text-muted); margin-bottom: 32px; }
+
+        .related-case-studies .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+        .related-case-studies .other-card { height: 100%; }
+        .related-case-studies .other-card-img { height: 210px; }
+
+        @media (max-width: 900px) { .related-case-studies .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+        @media (max-width: 600px) { .related-case-studies .grid-3 { grid-template-columns: 1fr; } }
+
         @media (max-width: 768px) {
             .cs-hero h1 { font-size: 2.4rem; }
             .meta-grid { grid-template-columns: 1fr 1fr; }
             .metrics-grid { grid-template-columns: 1fr; }
             .nav-links { display: none; }
             .footer-bottom { flex-direction: column; gap: 16px; text-align: center; }
+            .cs-overview-top-bar { align-items: flex-start; flex-direction: column; }
+            .cs-csr-grid, .grid-3 { grid-template-columns: 1fr; }
+            .cs-csr-col + .cs-csr-col { border-left: 0; border-top: 1px solid var(--border-color); }
+            .cs-csr-subheading { min-height: 0; }
+            .hero-behance-badge { right: 12px; bottom: 12px; }
         }
     </style>
 </head>
@@ -127,16 +143,15 @@
             <div class="nav-links">
                 <a href="index.html">Home</a>
                 <a href="about.html">About</a>
-                <a href="research.html">Research</a>
-            
-                <a href="https://drive.google.com/file/d/1GSdCrdNhtTW1OOrWKYBNJSG5JsdlyeKb/view?usp=sharing" target="_blank" class="btn btn-primary" style="padding: 8px 20px;">Resume</a>
+                <a href="mailto:sagarshivaji89@gmail.com" class="btn btn-outline" style="padding: 8px 20px;">Contact</a>
+                <a href="https://drive.google.com/file/d/1GSdCrdNhtTW1OOrWKYBNJSG5JsdlyeKb/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="padding: 8px 20px;">Resume</a>
             </div>
         </div>
     </nav>
 
     <!-- Back to work -->
     <div class="container" style="padding-top: 32px;">
-        <a href="index.html" aria-label="Back to work" style="display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border: 1px solid var(--border-color); border-radius: 9999px; background: #fff; color: var(--text-main); font-family: var(--font-heading); font-weight: 600; font-size: 0.9rem; transition: all 0.2s ease;">&#8592; Back to work</a>
+        <a href="index.html" aria-label="Back to work" class="back-to-work"><span class="material-symbols-outlined" aria-hidden="true">arrow_back</span><span>Back to work</span></a>
     </div>
 
     <!-- Hero Section -->
@@ -144,119 +159,84 @@
         <span class="badge-pill">Staffing & Recruitment · AI Product Design · 2026</span>
         <h1>AI-Powered Bench Sales Platform</h1>
         <p>Architecting an enterprise B2B SaaS command center that automates consultant bench tracking, job requisition matching, and client submissions.</p>
-
-        <div class="hero-actions">
-            <a href="mailto:sagarshivaji89@gmail.com?subject=Bench%20Sales%20Design%20Walkthrough" class="btn btn-primary">  Request Deep Dive Walkthrough </a>
-            <a href="https://github.com/Sagarshivaji" target="_blank" class="btn btn-outline">GitHub & Figma System </a>
-        </div>
-
-        <div class="meta-grid">
-            <div class="meta-item">
-                <h4>Role</h4>
-                <p>AI Product Designer (Lead)</p>
-            </div>
-            <div class="meta-item">
-                <h4>Timeline</h4>
-                <p>3 Months (Team of 12)</p>
-            </div>
-            <div class="meta-item">
-                <h4>Platform</h4>
-                <p>Enterprise Web SaaS</p>
-            </div>
-            <div class="meta-item">
-                <h4>Core Impact</h4>
-                <p>
-                    <span style="color: var(--primary-purple); font-weight: 700;">60%</span> Faster Turnaround<br>
-                    <span style="color: #16a34a; font-weight: 700;">40%</span> Bench Time Reduction
-                </p>
-            </div>
-        </div>
     </header>
 
-    <!-- Hero Banner Image -->
-    <div class="container">
-        <div class="hero-banner-image">
-            <img src="images/benchsales-hero-mockup.png" alt="Bench Sales Platform Dashboard Overview">
+    <!-- Case Study Layout: Sticky Sidebar + Main Content -->
+    <div class="container cs-case-layout">
+        <aside class="cs-sidebar">
+            <div class="meta-grid">
+                <div class="meta-item">
+                    <h4>Role</h4>
+                    <p>AI Product Designer (Lead)</p>
+                </div>
+                <div class="meta-item">
+                    <h4>Timeline</h4>
+                    <p>3 Months (Team of 12)</p>
+                </div>
+                <div class="meta-item">
+                    <h4>Platform</h4>
+                    <p>Enterprise Web SaaS</p>
+                </div>
+                <div class="meta-item">
+                    <h4>Core Impact</h4>
+                    <p>
+                        <span style="color: var(--primary-purple); font-weight: 700;">60%</span> Faster Turnaround<br>
+                        <span style="color: #16a34a; font-weight: 700;">40%</span> Bench Time Reduction
+                    </p>
+                </div>
+            </div>
+            <div class="cs-sidebar-actions">
+                <div class="hero-actions">
+                    <a href="https://www.behance.net/sagarshivaji" target="_blank" rel="noopener noreferrer" class="btn btn-primary" aria-label="View full case study">View full case study</a>
+                    <a href="https://github.com/Sagarshivaji" target="_blank" rel="noopener noreferrer" class="btn btn-outline">GitHub</a>
+                </div>
+            </div>
+        </aside>
+
+        <div class="cs-main-col">
+            <div class="hero-banner-image is-locked-media">
+                <img src="images/benchsales-hero-mockup.png" alt="Bench Sales Platform Dashboard Overview">
+                <span class="nda-lock-badge" aria-label="Confidential company work"><span class="material-symbols-outlined" aria-hidden="true">lock</span><span>Company Work · NDA</span></span>
+            </div>
+
+            <!-- Executive case-study summary -->
+            <div class="cs-overview-card">
+                <div class="cs-csr-grid">
+                    <article class="cs-csr-col">
+                        <h2 class="cs-csr-section-title">Challenge</h2>
+                        <h3 class="cs-csr-subheading">Recruiters were losing hours to spreadsheets, siloed resumes, and slow manual matching.</h3>
+                        <p class="cs-csr-body">Consultants, job requisitions, and submissions were tracked across disconnected spreadsheets and email threads. Recruiters spent 3–4 hours daily comparing resumes with client requirements.</p>
+                        <p class="cs-csr-body">The process caused missed deadlines, duplicate submissions, and costly consultant bench idle time.</p>
+                    </article>
+
+                    <article class="cs-csr-col">
+                        <h2 class="cs-csr-section-title">Solution</h2>
+                        <h3 class="cs-csr-subheading">A centralized AI-assisted command center for matching and placement.</h3>
+                        <p class="cs-csr-body">Designed an intelligent JD inbox that extracts requirements, matches qualified consultants, and creates client-ready resume profiles in one click.</p>
+                        <p class="cs-csr-body">A unified submission pipeline tracks every candidate stage while preventing duplicate profiles and duplicate outreach.</p>
+                    </article>
+
+                    <article class="cs-csr-col">
+                        <h2 class="cs-csr-section-title">Results</h2>
+                        <h3 class="cs-csr-subheading">Faster submissions, less bench time, and more efficient recruiters.</h3>
+                        <p class="cs-csr-body"><strong>60%</strong> faster turnaround, reducing the average search from 6 hours to 45 minutes.</p>
+                        <p class="cs-csr-body"><strong>40%</strong> reduction in bench idle time across a pilot of 500+ enterprise consultants.</p>
+                        <div class="cs-csr-highlight-box"><strong>Outcome:</strong> Zero duplicate submissions with a fully traceable placement workflow.</div>
+                    </article>
+                </div>
+            </div>
+
+            <div class="cs-bottom-cta">
+                <a href="https://www.behance.net/sagarshivaji" target="_blank" rel="noopener noreferrer" class="btn-behance-cta">
+                    <svg class="behance-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 7h-7V5h7v2zm1.726 10c-.442 1.297-2.029 3-5.101 3-3.074 0-5.564-1.729-5.564-5.675 0-3.91 2.325-5.92 5.466-5.92 3.082 0 4.964 1.782 5.375 4.426.078.506.109 1.188.095 2.14H15.97c.13 3.211 3.483 3.312 4.588 2.029h3.168zm-7.686-4h4.965c-.105-1.547-1.136-2.219-2.477-2.219-1.466 0-2.277.768-2.488 2.219zm-9.574 6.988H0V5.021h6.953c5.476.081 5.58 5.444 2.72 6.906 3.461 1.26 3.577 8.061-3.207 8.061zM3 11h3.584c2.508 0 2.906-3-.312-3H3v3zm3.391 3H3v3.016h3.341c3.055 0 2.868-3.016.05-3.016z"/></svg>
+                    <span>Read full case study</span>
+                </a>
+            </div>
         </div>
     </div>
-
-    <!-- NDA Notification Card -->
-    <div class="container">
-        <div class="nda-card">
-            <div>
-                <h4>Project Under Enterprise NDA</h4>
-                <p>Proprietary enterprise workflows and client-identifying data are masked. Detailed design artifacts are available for private walkthroughs.</p>
-            </div>
-            <a href="mailto:sagarshivaji89@gmail.com?subject=Bench%20Sales%20Project%20Inquiry" class="btn btn-primary" style="padding: 8px 20px; font-size: 0.88rem;">Email for Walkthrough</a>
-        </div>
-    </div>
-
-    <!-- 1. PROBLEM & RECRUITER CHAOS -->
-    <section class="section bg-light">
-        <div class="container content-block">
-            <span class="  ">Phase 1: Problem Space</span>
-            <h2>Recruiter Chaos: Spreadsheets & Costly Idle Time</h2>
-            <p>Enterprise IT staffing agencies previously managed hundreds of specialized consultants using disconnected, messy spreadsheets. Data was siloed across distributed recruiter pods, leaving executive leadership with zero real-time visibility into available bench capacity.</p>
-            
-            <p>Recruiters spent 3 to 4 hours every morning manually comparing technical resumes against hundreds of inbound client job requisitions. This manual bottleneck resulted in missed submission deadlines, duplicate candidate submissions to the same end-client, and weeks of billable idle time.</p>
-        </div>
-    </section>
-
-    <!-- 2. THE INTELLIGENT JD INBOX -->
-    <section class="section">
-        <div class="container content-block">
-            <span class="  ">Phase 2: Product Solution</span>
-            <h2>Intelligent Job Description Inbox</h2>
-            <p>We engineered an automated JD Inbox that ingests inbound requisition emails, parses required tech stacks, minimum years of experience, and location constraints, and instantly matches them against qualified consultants on the bench.</p>
-
-            <div class="cs-img-frame">
-                <img src="images/benchsales-jd-inbox.png" alt="Intelligent Job Description Inbox Interface">
-            </div>
-
-            <h3>Automated Candidate Resume Formatter</h3>
-            <p>Instead of recruiters spending 30 minutes manually stripping contact details, re-styling headers, and reformatting bullet points, we introduced a 1-click branded PDF formatter that outputs standardized, client-ready profiles.</p>
-        </div>
-    </section>
-
-    <!-- 3. EMAIL CAMPAIGNS & SUBMISSIONS -->
-    <section class="section bg-light">
-        <div class="container content-block">
-            <span class="  ">Phase 3: Pipeline & Automation</span>
-            <h2>Client Submissions & Campaign Analytics</h2>
-            <p>The platform provides recruiters with a unified submission pipeline that tracks client reviews, interview schedules, rate negotiations, and placement onboarding while preventing duplicate submissions.</p>
-
-            <div class="cs-img-frame">
-                <img src="images/benchsales-campaign.png" alt="Email Campaign Pipeline and Client Analytics">
-            </div>
-        </div>
-    </section>
-
-    <!-- 4. RESULTS & VALIDATION -->
-    <section class="section">
-        <div class="container content-block">
-            <span class="  ">Phase 4: Business Impact</span>
-            <h2>Measurable Enterprise Outcomes</h2>
-            <p>Piloted across staffing agencies managing over 500+ active enterprise consultants:</p>
-
-            <div class="metrics-grid">
-                <div class="metric-card">
-                    <h3>60%</h3>
-                    <p>Faster Turnaround Time<br><span style="color: var(--primary-purple); font-size: 0.85rem;">(From 6 hours to 45 mins)</span></p>
-                </div>
-                <div class="metric-card">
-                    <h3>-40%</h3>
-                    <p>Bench Idle Time<br><span style="color: var(--primary-purple); font-size: 0.85rem;">(Accelerating placements)</span></p>
-                </div>
-                <div class="metric-card">
-                    <h3>0</h3>
-                    <p>Duplicate Submissions<br><span style="color: var(--primary-purple); font-size: 0.85rem;">(100% audit compliance)</span></p>
-                </div>
-            </div>
-        </div>
-    </section>
 
     <!-- MORE CASE STUDIES -->
-    <section class="section bg-light">
+    <section class="section bg-light related-case-studies">
         <div class="container">
             <h2 class="section-title">Explore Other Case Studies</h2>
             <p class="section-subtitle">More product design and design systems work.</p>
@@ -309,6 +289,7 @@
         </div>
     </footer>
 
+<script src="case-study-carousel.js"></script>
 <script src="mobile-nav.js"></script>
 <script src="case-study-lightbox.js"></script>
 </body>

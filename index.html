@@ -9,6 +9,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Outfit:wght@400;500;600;700;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+    <link rel="stylesheet" href="home-carousel.css">
 
     <style>
         /* --- RESET & VARIABLES --- */
@@ -226,8 +228,8 @@
         .section-subtitle { text-align: center; color: var(--text-muted); font-size: 1.1rem; margin-bottom: 56px; max-width: 700px; margin-left: auto; margin-right: auto; }
 
         /* --- GRIDS --- */
-        .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(460px, 1fr)); gap: 36px; }
-        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 32px; }
+        .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(460px, 100%), 1fr)); gap: 36px; }
+        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 32px; }
 
         /* --- CARDS GENERAL --- */
         .card { 
@@ -256,8 +258,34 @@
         
         .card-content h3 { font-size: 1.55rem; margin-bottom: 12px; color: var(--text-main); font-weight: 600; }
         .card-content p { color: var(--text-muted); margin-bottom: 22px; font-size: 0.98rem; line-height: 1.6; flex-grow: 1; }
-        .link-arrow { color: var(--primary-blue); font-weight: 500; font-family: var(--font-heading); font-size: 1.02rem; display: inline-flex; align-items: center; gap: 6px; transition: gap 0.2s ease; }
-        .link-arrow:hover { gap: 10px; text-decoration: underline; }
+        .link-arrow {
+            color: var(--primary-blue);
+            font-weight: 500;
+            font-family: var(--font-heading);
+            font-size: 0.94rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            align-self: flex-start;
+            padding: 10px 20px;
+            border: 1.5px solid var(--primary-blue);
+            border-radius: var(--radius-btn);
+            background: transparent;
+            text-decoration: none;
+            transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+        }
+        .link-arrow:hover {
+            background: var(--primary-blue);
+            border-color: var(--primary-blue);
+            color: #ffffff;
+            text-decoration: none;
+            transform: translateY(-1px);
+        }
+        .link-arrow .material-symbols-outlined {
+            font-size: 18px;
+            line-height: 1;
+        }
 
         /* Tech Stack Pills */
         .tech-stack { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
@@ -284,15 +312,37 @@
         .footer-legal a:hover { color: var(--primary-blue); }
 
         /* --- RESPONSIVE --- */
+        @media (max-width: 960px) {
+            .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
         @media (max-width: 768px) {
-            .hero { min-height: 480px; padding: 100px 20px 70px; }
-            .hero h1 { font-size: 2.8rem; letter-spacing: -1.5px; }
+            .hero { min-height: 440px; padding: 88px 16px 56px; }
+            .hero h1 { font-size: clamp(2.1rem, 8.5vw, 2.8rem); letter-spacing: -1px; }
             .hero-buttons { flex-direction: column; }
             .grid-2, .grid-3 { grid-template-columns: 1fr; }
+            .card-content { padding: 24px 20px; }
+            .card-image-box { height: 240px; }
+            .poster-box { height: 320px; }
+            .sketch-box { height: 280px; }
             .nav-links { display: none; }
-            .dark-section h2 { font-size: 2.3rem; }
+            .dark-section h2 { font-size: 2.2rem; }
             .footer-bottom { flex-direction: column; gap: 16px; text-align: center; }
         }
+
+        /* Confidential / NDA Blurred Thumbnail + Lock Badge */
+        .is-locked-media { position: relative; overflow: hidden; }
+        .is-locked-media img { filter: blur(7px) !important; transform: scale(1.06); }
+        .card:hover .is-locked-media img { transform: scale(1.09); }
+        .nda-lock-badge {
+            position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            display: inline-flex; align-items: center; gap: 6px;
+            padding: 8px 16px; border-radius: 9999px;
+            background: rgba(15, 23, 42, 0.78); backdrop-filter: blur(8px);
+            color: #ffffff; font-family: var(--font-heading); font-size: 0.82rem; font-weight: 600;
+            letter-spacing: 0.3px; box-shadow: 0 8px 24px rgba(0,0,0,0.22);
+            pointer-events: none; z-index: 2; white-space: nowrap;
+        }
+        .nda-lock-badge .material-symbols-outlined { font-size: 16px; line-height: 1; }
 
         /* Coming Soon Card Styles */
         .coming-soon-card { opacity: 0.82; }
@@ -348,7 +398,6 @@
             <div class="nav-links">
                 <a href="index.html" class="active">Home</a>
                 <a href="about.html">About</a>
-                <a href="research.html">Research</a>
                 
                 <a href="mailto:sagarshivaji89@gmail.com" class="btn btn-outline" style="padding: 8px 20px;">Contact</a>
                 <a href="https://drive.google.com/file/d/1GSdCrdNhtTW1OOrWKYBNJSG5JsdlyeKb/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="padding: 8px 20px;">Resume</a>
@@ -385,7 +434,7 @@
                 <!-- Project 2: Gymogram -->
                 <div class="card">
                     <div class="card-image-box">
-                        <img src="images/gymogram/new hero.png" alt="Gymogram Social Fitness Platform">
+                        <img src="images/gymogram/thumbnail.png" alt="Gymogram Social Fitness Platform">
                     </div>
                     <div class="card-content">
                         <div class="tag-row">
@@ -395,7 +444,7 @@
                         </div>
                         <h3>Social Fitness Platform</h3>
                         <p>A fitness experience that combines personalized workouts, community engagement, and gamification to keep users motivated and consistent over the long term.</p>
-                        <a href="case-study-gymogram.html" class="link-arrow">View Case Study </a>
+                        <a href="case-study-gymogram.html" class="link-arrow"><span>View Case Study</span><span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
                     </div>
                 </div>
 
@@ -411,7 +460,7 @@
                         </div>
                         <h3>Laundry Service — UX Case Study</h3>
                         <p>End-to-end research and interface design for an on-demand laundry app — addressing pricing transparency, real-time tracking, and simple scheduling.</p>
-                        <a href="case-study-laundry.html" class="link-arrow">View Case Study </a>
+                        <a href="case-study-laundry.html" class="link-arrow"><span>View Case Study</span><span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
                     </div>
                 </div>
 
@@ -427,7 +476,57 @@
                         </div>
                         <h3>Leo Design System</h3>
                         <p>A structured color token and semantic component architecture engineered for consistency and developer handoff across enterprise web applications.</p>
-                        <a href="case-study-designsystem.html" class="link-arrow">View Case Study </a>
+                        <a href="case-study-designsystem.html" class="link-arrow"><span>View Case Study</span><span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
+                    </div>
+                </div>
+
+                <!-- Project: AI Bench Sales Platform -->
+                <div class="card">
+                    <div class="card-image-box is-locked-media">
+                        <img src="images/benchsales.png" alt="AI-Powered Bench Sales Platform">
+                        <span class="nda-lock-badge" aria-label="Confidential company work"><span class="material-symbols-outlined" aria-hidden="true">lock</span><span>Company Work · NDA</span></span>
+                    </div>
+                    <div class="card-content">
+                        <div class="tag-row">
+                            <span class="tag purple">Enterprise SaaS</span>
+                            <span class="tag">AI Product Design</span>
+                        </div>
+                        <h3>AI-Powered Bench Sales Platform</h3>
+                        <p>A centralized command center that automates consultant matching, resume formatting, and client submission workflows.</p>
+                        <a href="case-study-benchsales.html" class="link-arrow"><span>View Case Study</span><span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
+                    </div>
+                </div>
+
+                <!-- Project: Namma Yatri Civic Complaint -->
+                <div class="card">
+                    <div class="card-image-box">
+                        <img src="images/civic.png" alt="Namma Yatri Civic Complaint Platform">
+                    </div>
+                    <div class="card-content">
+                        <div class="tag-row">
+                            <span class="tag green">Civic Product</span>
+                            <span class="tag">Service Design</span>
+                        </div>
+                        <h3>Namma Yatri Civic Complaint</h3>
+                        <p>A geotagged citizen reporting experience that reduces administrative friction and improves complaint resolution visibility.</p>
+                        <a href="case-study.html" class="link-arrow"><span>View Case Study</span><span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
+                    </div>
+                </div>
+
+                <!-- Project: Lead Generator -->
+                <div class="card">
+                    <div class="card-image-box is-locked-media">
+                        <img src="images/lead generator.png" alt="Lead Generator SaaS Platform">
+                        <span class="nda-lock-badge" aria-label="Confidential company work"><span class="material-symbols-outlined" aria-hidden="true">lock</span><span>Company Work · NDA</span></span>
+                    </div>
+                    <div class="card-content">
+                        <div class="tag-row">
+                            <span class="tag purple">B2B SaaS</span>
+                            <span class="tag amber">Lead Intelligence</span>
+                        </div>
+                        <h3>Lead Generator Platform</h3>
+                        <p>An enterprise prospecting workspace that streamlines lead discovery, enrichment, scoring, and CRM synchronization.</p>
+                        <a href="case-study-leadgenerator.html" class="link-arrow"><span>View Case Study</span><span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
                     </div>
                 </div>
 
@@ -470,9 +569,9 @@
                             <span class="tech-tag">RSS Parser</span>
                             <span class="tech-tag">Render Cloud</span>
                         </div>
-                        <div style="margin-top: 24px; display: flex; gap: 20px;">
-                            <a href="https://job-pulse-toie.onrender.com/" target="_blank" class="link-arrow">Open Live App </a>
-                            <a href="case-study-jobpulse.html" class="link-arrow" style="color: var(--text-muted);">Case Study </a>
+                        <div style="margin-top: 24px; display: flex; gap: 12px; flex-wrap: wrap;">
+                            <a href="https://job-pulse-toie.onrender.com/" target="_blank" class="link-arrow"><span>Open Live App</span><span class="material-symbols-outlined" aria-hidden="true">open_in_new</span></a>
+                            <a href="case-study-jobpulse.html" class="link-arrow"><span>Case Study</span><span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
                         </div>
                     </div>
                 </div>
@@ -635,6 +734,7 @@
         </div>
     </div>
 
+    <script src="home-carousel.js"></script>
     <script>
         const hero = document.querySelector('.hero');
 
@@ -721,5 +821,11 @@
         }
     </style>
     <script src="mobile-nav.js"></script>
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MZDRDFLP"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
 </body>
 </html>

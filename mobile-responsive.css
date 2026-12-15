@@ -1,0 +1,54 @@
+@media (max-width:768px){
+html,body{max-width:100%;overflow-x:hidden}
+img,video,canvas,svg{max-width:100%}
+.container,.nav-container,.project-container,.project-main,.project-layout{width:100%!important;max-width:100%!important}
+.container,.nav-container,.project-container{padding-left:16px!important;padding-right:16px!important}
+.section,.work-section,.sketchbook-section,.project-section{padding-top:48px!important;padding-bottom:48px!important}
+.cs-hero,.project-hero{padding-top:48px!important;padding-bottom:24px!important}
+.cs-hero h1,.project-title{font-size:clamp(2rem,10vw,2.7rem)!important;line-height:1.1!important}
+.cs-hero p{font-size:1.05rem!important}.hero-actions{flex-direction:column}.hero-actions .btn{width:100%}
+.meta-grid,.project-meta,.project-info-grid{grid-template-columns:1fr 1fr!important;gap:16px!important}
+.grid-2,.grid-3,.metrics-grid,.persona-grid,.tech-grid,.cs-csr-grid,.related-grid,.related-case-studies .grid-3,.project-section-grid,.cs-grid-2,.cs-grid-3,.cs-grid-auto,.project-layout,.work-grid{grid-template-columns:1fr!important}
+.cs-csr-grid{display:flex!important;flex-direction:column!important;gap:24px!important}
+.cs-csr-col,.project-content-section{display:block!important}.cs-csr-col{padding:24px 20px 28px!important}
+.cs-csr-col+.cs-csr-col{border-left:0!important;border-top:1px solid var(--border,var(--border-color,#dadce0))!important}
+.cs-csr-section-title{font-size:2.25rem!important;margin-bottom:14px!important}.cs-csr-subheading{min-height:0!important;margin-bottom:12px!important}
+.cs-csr-highlight-box{margin-top:16px!important}.cs-overview-card{margin:32px 0 48px!important}
+.cs-overview-top-bar{align-items:stretch!important}.cs-overview-links{width:100%}.btn-cs-link,.btn-full-story{width:100%}
+.case-study-split{display:block!important}.case-study-heading{margin-bottom:24px}.content-block h2,.section-title{font-size:1.9rem!important}.content-block p{font-size:1rem!important}
+.cs-img-frame,.project-hero-image-wrapper,.hero-banner-image{margin:20px 0 28px!important;border-radius:12px}
+.metric-card,.persona-card,.other-card,.work-card{min-width:0}.metric-card{padding:24px 16px!important}.metric-card h3{font-size:2.2rem!important}
+.nda-card{align-items:stretch}.nda-card .btn{width:100%}.footer-bottom{align-items:center!important}.footer-legal{flex-wrap:wrap;justify-content:center;gap:12px 18px!important}
+.hero-behance-badge{left:12px;right:12px;bottom:12px;justify-content:center}.work-tabs{overflow-x:auto}.table-wrap,table{width:100%;overflow-x:auto}
+}
+@media(max-width:480px){.meta-grid,.project-meta,.project-info-grid{grid-template-columns:1fr!important}.cs-hero h1,.project-title{font-size:2rem!important}.badge-pill{max-width:100%;text-align:center}.nav-container{padding-left:12px!important;padding-right:12px!important}}
+
+/* Consistent outlined Back to work button (fills on hover) */
+.back-to-work,
+.btn-back-to-work,
+.cs-back{
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:8px!important;
+  min-height:42px!important;
+  padding:9px 20px!important;
+  border:1.5px solid var(--accent,var(--primary-blue,#1a73e8))!important;
+  border-radius:9999px!important;
+  background:transparent!important;
+  color:var(--accent,var(--primary-blue,#1a73e8))!important;
+  font-family:var(--font-heading,Inter,sans-serif)!important;
+  font-size:.92rem!important;
+  font-weight:600!important;
+  text-decoration:none!important;
+  box-shadow:none!important;
+  transition:background .2s ease,color .2s ease,transform .2s ease,border-color .2s ease!important;
+}
+.back-to-work:hover,
+.btn-back-to-work:hover,
+.cs-back:hover{
+  background:var(--accent,var(--primary-blue,#1a73e8))!important;
+  border-color:var(--accent,var(--primary-blue,#1a73e8))!important;
+  color:var(--accent-contrast,#fff)!important;
+  transform:translateY(-1px);
+}

@@ -1,0 +1,43 @@
+.is-collapsed-card {
+  display: none !important;
+}
+
+.see-more-wrap {
+  display: flex;
+  justify-content: center;
+  margin-top: 36px;
+}
+
+.btn-see-more {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 26px;
+  border: 1.5px solid var(--primary-blue, #1a73e8);
+  border-radius: 9999px;
+  background: transparent;
+  color: var(--primary-blue, #1a73e8);
+  font-family: var(--font-heading, 'Google Sans', 'Outfit', sans-serif);
+  font-size: 0.96rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.btn-see-more:hover {
+  background: var(--primary-blue, #1a73e8);
+  border-color: var(--primary-blue, #1a73e8);
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+.btn-see-more:focus-visible {
+  outline: 3px solid rgba(26, 115, 232, 0.22);
+  outline-offset: 3px;
+}
+
+.btn-see-more .material-symbols-outlined {
+  font-size: 20px;
+  line-height: 1;
+}
